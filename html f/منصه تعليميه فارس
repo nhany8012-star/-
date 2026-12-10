@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة طلاب الجامعة التعليمية</title>
+<meta name="claude:search" content="منصة جامعية عربية فيها تسجيل دخول بالاسم والتخصص ورقم الهاتف، ومواد دراسية وبنوك أسئلة مهمة، وقسم ملازم ليلة الامتحان مع حجز الملزمة والدفع بفودافون كاش أو إنستا باي. شبه منصات المذاكرة والملازم للطلبة.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f5f7fa;--surface:#fff;--ink:#14243a;--muted:#5d6b7c;--line:#dbe2ea;--brand:#1b4fd8;--brand-ink:#fff;--gold:#e8a200;--ok:#1b8a55;--bad:#c93b3b;--code:#eef2f7;color-scheme:light;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1826;--surface:#16253a;--ink:#e8eef6;--muted:#9fb0c3;--line:#273e58;--brand:#6c93ff;--brand-ink:#08142e;--gold:#ffc233;--ok:#4cc58a;--bad:#ff7b7b;--code:#0e1826;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1826;--surface:#16253a;--ink:#e8eef6;--muted:#9fb0c3;--line:#273e58;--brand:#6c93ff;--brand-ink:#08142e;--gold:#ffc233;--ok:#4cc58a;--bad:#ff7b7b;--code:#0e1826;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Tajawal",Tahoma,Arial,sans-serif;line-height:1.8;font-size:17px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+/* login: always white */
+.login{--bg:#fff;--surface:#fff;--ink:#14243a;--muted:#5d6b7c;--line:#dbe2ea;--brand:#1b4fd8;--brand-ink:#fff;--bad:#c93b3b;background:#fff;color:#14243a;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 18px}
+.login .box{width:100%;max-width:400px}
+.logo{width:64px;height:64px;border-radius:18px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:2rem;margin-bottom:14px}
+h1{font-size:1.7rem;line-height:1.4;margin:.1em 0 .2em;font-weight:800}
+h2{font-size:1.25rem;margin:1.2em 0 .5em}
+p{margin:.4em 0}.muted{color:var(--muted)}
+label{display:block;font-weight:700;margin:14px 0 4px}
+input,select{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--brand)}
+.err{color:var(--bad);font-size:.9rem;min-height:1.4em;margin-top:4px}
+.btn{background:var(--brand);color:var(--brand-ink);border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn.full{width:100%;margin-top:18px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.gold{background:var(--gold);color:#2b1d00}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 16px}
+header b{font-weight:800}.sp{flex:1}
+.ic{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:38px;height:38px;cursor:pointer;font:inherit;padding:0 10px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+nav button{flex:none;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;padding:7px 14px;border-radius:99px;cursor:pointer}
+nav button.on{background:var(--brand);color:var(--brand-ink)}
+main{max-width:860px;margin:0 auto;padding:18px 16px 48px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:right;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.tile:hover,.tile:focus-visible{border-color:var(--brand);outline:none}
+.tile .e{font-size:1.8rem}.tile b{font-size:1.08rem}.tile small{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.tag{display:inline-block;background:var(--code);border-radius:99px;padding:1px 10px;font-size:.85rem;color:var(--muted)}
+.price{font-weight:800;color:var(--gold);font-size:1.15rem}
+.crumb{background:none;border:0;color:var(--brand);font:inherit;font-weight:700;cursor:pointer;padding:0}
+ul.l{list-style:none;padding:0;margin:8px 0}
+ul.l li{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--surface)}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;color:inherit;cursor:pointer;text-align:right}
+.opt.ok{border-color:var(--ok)}.opt.bad{border-color:var(--bad)}
+.pay{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.pay b{direction:ltr;unicode-bidi:embed;letter-spacing:.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.st{font-weight:700;color:var(--gold)}
+ol{padding-inline-start:20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* ===== إعدادات الدفع: عدّل الأرقام هنا ===== */
+const PAY={cash:"01XXXXXXXXX",insta:"01XXXXXXXXX",wa:"201XXXXXXXXX"};
+const COL={"نظم ومعلومات":["نظم المعلومات الإدارية"],"تجاري":["محاسبة","إدارة أعمال"]};
+const S=[
+{n:"محاسبة",e:"📒",p:50,l:["المعادلة المحاسبية والقيد المزدوج","دفتر اليومية وحساب الأستاذ","ميزان المراجعة والقوائم المالية"],q:[["المعادلة المحاسبية الأساسية؟",["الأصول = الخصوم + حقوق الملكية","الأصول = الخصوم − حقوق الملكية","الإيرادات = الأصول + الخصوم"],0],["الحساب الذي طبيعته مدين؟",["الإيرادات","المصروفات","رأس المال"],1]]},
+{n:"إنجليزي",e:"🔤",p:40,l:["Grammar: Tenses","Vocabulary and Reading","Business Writing"],q:[["She ___ to work every day.",["go","goes","going"],1],["What is the past tense of «write»?",["writed","wrote","written"],1]]},
+{n:"مبادئ الاقتصاد",e:"📈",p:40,l:["الندرة والاختيار","العرض والطلب","المرونة وتوازن السوق"],q:[["العلاقة بين السعر والكمية المطلوبة في قانون الطلب؟",["طردية","عكسية","منعدمة"],1],["الندرة تعني؟",["الموارد محدودة مقابل احتياجات غير محدودة","الموارد غير محدودة","لا توجد احتياجات"],0]]},
+{n:"مبادئ القانون",e:"⚖️",p:45,l:["تعريف القانون وخصائص القاعدة القانونية","مصادر القانون","الحق وأنواعه"],q:[["من خصائص القاعدة القانونية؟",["عامة ومجردة","خاصة بشخص معين","اختيارية"],0],["المصدر الرسمي الأول للقانون؟",["التشريع","العرف","الفقه"],0]]}
+];{n:"إدارة أعمال",e:"💼",p:45,l:[],
+ q:[["نص السؤال؟",["إجابة 1","إجابة 2","إجابة 3"],0]]}
+const $=s=>document.querySelector(s),R=$("#root");
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let U=ld("uni-user",null),RES=ld("uni-res",[]),tab="mat";
+const mine=()=>S.map((s,i)=>({...s,i}));
+
+function login(){
+  R.innerHTML=`<div class="login"><div class="box"><div class="logo">🎓</div>
+  <h1>أهلاً بيك في منصة المذاكرة</h1><p class="muted">سجّل بياناتك مرة واحدة وادخل على موادك وبنوك الأسئلة وملازم ليلة الامتحان.</p>
+  <label for="n">الاسم بالكامل</label><input id="n" autocomplete="name" placeholder="مثال: أحمد محمد علي"><div class="err" id="en"></div>
+  <label for="c">الكلية</label><select id="c"><option value="">اختر كليتك</option>${Object.keys(COL).map(x=>`<option>${x}</option>`).join("")}</select><div class="err" id="ec"></div>
+  <label for="m">التخصص</label><select id="m"><option value="">اختر الكلية أولًا</option></select><div class="err" id="em"></div>
+  <label for="p">رقم الهاتف</label><input id="p" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="01012345678" dir="ltr" style="text-align:right"><div class="err" id="ep"></div>
+  <button class="btn full" id="go">دخول المنصة</button></div></div>`;
+  const fm=()=>{$("#m").innerHTML='<option value="">اختر تخصصك</option>'+(COL[$("#c").value]||[]).map(x=>`<option>${x}</option>`).join("")};
+  $("#c").onchange=fm;
+  if(U){$("#n").value=U.name;$("#c").value=U.college||"";fm();$("#m").value=U.major;$("#p").value=U.phone}
+  $("#go").onclick=()=>{
+    const n=$("#n").value.trim(),c=$("#c").value,m=$("#m").value,p=$("#p").value.trim();let ok=true;
+    $("#en").textContent=n.split(/\s+/).filter(Boolean).length<2?(ok=false,"اكتب الاسم الأول والأخير على الأقل"):"";
+    $("#ec").textContent=c?"":(ok=false,"اختر الكلية");
+    $("#em").textContent=m?"":(ok=false,"اختر التخصص");
+    $("#ep").textContent=/^01[0125]\d{8}$/.test(p)?"":(ok=false,"اكتب رقم موبايل مصري صحيح من 11 رقم");
+    if(ok){U={name:n,college:c,major:m,phone:p};sv("uni-user",U);tab="mat";shell()}
+  };
+}
+
+function shell(){
+  R.innerHTML=`<header><b>🎓 منصة الجامعة</b><span class="sp"></span><span class="tag">${U.major}</span><button class="ic" id="th" aria-label="الوضع الليلي">◐</button><button class="ic" id="out">خروج</button></header>
+  <nav>${[["mat","المواد"],["bank","بنوك الأسئلة"],["nt","ملازم الليلة"],["res","حجوزاتي"]].map(([k,t])=>`<button data-t="${k}" class="${k===tab?"on":""}">${t}</button>`).join("")}</nav><main id="app"></main>`;
+  $("#out").onclick=()=>{U=null;try{localStorage.removeItem("uni-user")}catch(e){}login()};
+  $("#th").onclick=()=>{const r=document.documentElement;r.setAttribute("data-theme",getComputedStyle(r).colorScheme==="dark"?"light":"dark")};
+  document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;shell()});
+  ({mat:()=>list("mat"),bank:()=>list("bank"),nt:notes,res:resv})[tab]();
+}
+
+function list(mode){
+  const t=mode==="mat"?"موادك الدراسية":"بنوك الأسئلة المهمة";
+  $("#app").innerHTML=`<h1>أهلاً ${U.name.split(" ")[0]} 👋</h1><p class="muted">${t} لتخصص ${U.major}</p>
+  <div class="grid">${mine().map(s=>`<button class="tile" data-i="${s.i}"><span class="e">${s.e}</span><b>${s.n}</b><small>${mode==="mat"?"ملزمة + بنك أسئلة":s.q.length+" أسئلة مهمة"}</small></button>`).join("")}</div>`;
+  document.querySelectorAll(".tile").forEach(b=>b.onclick=()=>subj(+b.dataset.i,mode));
+}
+
+function subj(i,mode){
+  const s=S[i];let sc=0,ans=0;
+  const body=mode==="mat"?`
+  <div class="card"><b>ملزمة ليلة الامتحان</b><p class="muted">مراجعة مركزة للمادة في ملف واحد.</p><button class="btn gold" id="rs">احجز الملزمة · ${s.p} جنيه</button><div class="row"><button class="btn alt" id="qb">بنك أسئلة المادة</button></div></div>`
+  :`<h2>بنك الأسئلة</h2>${s.q.map((q,k)=>`<div class="card"><b>${k+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-k="${k}" data-j="${j}">${o}</button>`).join("")}</div></div>`).join("")}<p class="st" id="sc"></p>`;
+  $("#app").innerHTML=`<button class="crumb" id="bk">رجوع ‹</button><h1>${s.e} ${s.n}</h1>${body}`;
+  $("#bk").onclick=()=>list(mode);
+  if($("#rs"))$("#rs").onclick=()=>reserve(i);
+  if($("#qb"))$("#qb").onclick=()=>subj(i,"bank");
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k,j=+b.dataset.j,sib=[...b.parentNode.children];if(sib.some(x=>x.disabled))return;
+    sib.forEach(x=>x.disabled=true);ans++;
+    if(j===s.q[k][2]){b.classList.add("ok");sc++}else{b.classList.add("bad");sib[s.q[k][2]].classList.add("ok")}
+    $("#sc").textContent="النتيجة: "+sc+" من "+ans+" (من أصل "+s.q.length+")";
+  });
+}
+
+function notes(){
+  $("#app").innerHTML=`<h1>ملازم ليلة الامتحان</h1><p class="muted">مراجعة نهائية مركزة لكل مادة. احجز ملزمتك وادفع بفودافون كاش أو إنستا باي.</p>
+  ${mine().map(s=>{const r=RES.find(x=>x.i===s.i);return `<div class="card"><b>${s.e} ملزمة ${s.n}</b><p class="muted">أهم النقاط + أسئلة متوقعة + ملخص قوانين</p>
+  <div class="row" style="align-items:center;margin-top:6px"><span class="price">${s.p} جنيه</span><span class="sp"></span>${r?`<span class="st">محجوزة · ${r.s}</span>`:`<button class="btn gold" data-i="${s.i}">احجز الآن</button>`}</div></div>`}).join("")}`;
+  document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>reserve(+b.dataset.i));
+}
+
+function reserve(i){
+  const s=S[i];
+  const msg=`حجز ملزمة ليلة الامتحان\nالاسم: ${U.name}\nالكلية: ${U.college}\nالتخصص: ${U.major}\nالموبايل: ${U.phone}\nالمادة: ${s.n}\nالمبلغ: ${s.p} جنيه\nمرفق إيصال التحويل.`;
+  $("#app").innerHTML=`<button class="crumb" id="bk">رجوع ‹</button><h1>حجز ملزمة ${s.n}</h1>
+  <div class="card"><p>الاسم: <b>${U.name}</b></p><p>الموبايل: <b dir="ltr">${U.phone}</b></p><p>المبلغ المطلوب: <span class="price">${s.p} جنيه</span></p></div>
+  <h2>خطوات الحجز</h2><ol><li>حوّل المبلغ على أحد الوسيلتين:</li></ol>
+  <div class="pay">📱 <span>فودافون كاش / محفظة</span><b>${PAY.cash}</b><button class="ic" data-c="${PAY.cash}">نسخ</button></div>
+  <div class="pay">🏦 <span>إنستا باي</span><b>${PAY.insta}</b><button class="ic" data-c="${PAY.insta}">نسخ</button></div>
+  <ol start="2"><li>صوّر إيصال التحويل.</li><li>اضغط الزر تحت وابعت الإيصال على واتساب لتأكيد الحجز.</li></ol>
+  <div class="row"><a class="btn gold" id="wa" target="_blank" rel="noopener" href="https://wa.me/${PAY.wa}?text=${encodeURIComponent(msg)}">تم التحويل · ابعت الإيصال</a></div><p class="st" id="cm"></p>`;
+  $("#bk").onclick=notes;
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.c);$("#cm").textContent="تم نسخ الرقم ✓"}catch(e){$("#cm").textContent="انسخ الرقم يدويًا: "+b.dataset.c}});
+  $("#wa").onclick=()=>{if(!RES.find(x=>x.i===i)){RES.push({i,s:"في انتظار التأكيد",d:new Date().toLocaleDateString("ar-EG")});sv("uni-res",RES)}$("#cm").textContent="تم تسجيل الحجز. أكمل إرسال الإيصال على واتساب."};
+}
+
+function resv(){
+  $("#app").innerHTML=`<h1>حجوزاتي</h1>`+(RES.length?RES.map(r=>`<div class="card"><b>${S[r.i].e} ملزمة ${S[r.i].n}</b><p class="muted">${r.d} · ${S[r.i].p} جنيه</p><span class="st">${r.s}</span></div>`).join(""):`<div class="card"><p>لسه معندكش حجوزات. افتح «ملازم الليلة» واحجز ملزمة المادة اللي محتاجها.</p><button class="btn" id="g">اذهب لملازم الليلة</button></div>`);
+  if($("#g"))$("#g").onclick=()=>{tab="nt";shell()};
+}
+
+login();
+</script>
+</body>
+</html>
